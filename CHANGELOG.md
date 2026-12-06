@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.1.2](https://github.com/area44/biome-config/compare/biome-config-v3.1.1...biome-config-v3.1.2) (2026-12-06)
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#134](https://github.com/area44/biome-config/issues/134)) ([5760f82](https://github.com/area44/biome-config/commit/5760f8273bf43a8e259643a3505b9c8833026e5e))
+* **deps:** lock file maintenance ([#136](https://github.com/area44/biome-config/issues/136)) ([802dddc](https://github.com/area44/biome-config/commit/802dddc2d907d73d7718f173669d1509c6977ca0))
+* **deps:** update all non-major dependencies ([#133](https://github.com/area44/biome-config/issues/133)) ([511507d](https://github.com/area44/biome-config/commit/511507df38d140f589f2fa6ae915a1039e3b0b35))
+* **deps:** update all non-major dependencies ([#135](https://github.com/area44/biome-config/issues/135)) ([2b439f0](https://github.com/area44/biome-config/commit/2b439f09d80adaa15a7b34b4c9497cac0532642f))
+* **deps:** update area44/workflows action to v10.1.0 ([#130](https://github.com/area44/biome-config/issues/130)) ([d5d822d](https://github.com/area44/biome-config/commit/d5d822d405d41055dd58c2c4de47f85beb8283fd))
+* **deps:** update area44/workflows action to v10.1.1 ([#132](https://github.com/area44/biome-config/issues/132)) ([cf8a351](https://github.com/area44/biome-config/commit/cf8a351b34021df5029fbe26ecde40920975713a))
+
 ## [3.1.1](https://github.com/area44/biome-config/compare/biome-config-v3.1.0...biome-config-v3.1.1) (2026-11-22)
 
 
