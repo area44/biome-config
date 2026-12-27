@@ -21,7 +21,7 @@ jobs:
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          runtime: node@26.15.0
+          runtime: node@26.15.1
           install: true
           require-lockfile: true
           cache: true
@@ -34,7 +34,7 @@ jobs:
 
       - name: Run Release Please
         id: release
-        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
 
   publish:
     runs-on: ubuntu-latest
@@ -52,7 +52,7 @@ jobs:
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          runtime: node@26.15.0
+          runtime: node@26.15.1
           install: false
 
       - name: Publish to npm
