@@ -25,6 +25,7 @@
     "configs"
   ],
   "exports": {
+    ".": "./configs/recommended.json",
     "biome": "./biome-manifest.json"
   },
   "scripts": {
