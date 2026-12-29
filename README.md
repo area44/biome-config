@@ -40,7 +40,7 @@ bun add -d @area44/biome-config @biomejs/biome
 
 ## Usage
 
-Extend `@area44/biome-config` in your project's `biome.json` (or `biome.jsonc`) using the single recommended entry point:
+Extend `@area44/biome-config` in your project's `biome.json` (or `biome.jsonc`) using the recommended manifest entry point:
 
 ```json
 {
@@ -48,13 +48,29 @@ Extend `@area44/biome-config` in your project's `biome.json` (or `biome.jsonc`) 
 }
 ```
 
-### Manifest Configuration Resolution & Root Entry Point Note
+### Manifest Configuration Resolution & Root Entry Point Compatibility
 
-Biome 2.6+ manifest distribution packages require consumers to specify a named configuration using the `configs/<NAME>` subpath (per official Biome specification: [Publish Biome configurations](https://biomejs.dev/guides/publish-packages/#publish-biome-configurations)). Extending the bare root package specifier (`"@area44/biome-config"`) is not supported by the Biome resolver and will return:
+Biome 2.6+ manifest distribution packages normally require consumers to select a named configuration using the `configs/<NAME>` subpath (per the official Biome specification: [Publish Biome configurations](https://biomejs.dev/guides/publish-packages/#publish-biome-configurations)). Without a root export, extending the bare package specifier (`"@area44/biome-config"`) fails with:
 
 ```text
 Biome manifests must select a named configuration with the configs/ subpath.
 ```
+
+To preserve compatibility with v2 consumers that still extend the bare package specifier, this package also exposes `"."` in `package.json` `exports`, pointing to `./configs/recommended.json`. Both of the following therefore resolve to the same configuration:
+
+```json
+{
+  "extends": ["@area44/biome-config"]
+}
+```
+
+```json
+{
+  "extends": ["@area44/biome-config/configs/recommended"]
+}
+```
+
+`@area44/biome-config/configs/recommended` remains the recommended form for new projects; the bare root entry point is retained as a backward-compatible alias.
 
 ## Supported Languages & Capabilities
 

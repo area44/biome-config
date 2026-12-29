@@ -25,7 +25,8 @@ Instead of duplicating Biome linting and formatting rules across multiple reposi
 - `configs/languages/`: Language configurations (`javascript.json`, `json.json`, `css.json`, `html.json`, `markdown.json`, `yaml.json`, `graphql.json`).
 - Package exports in `package.json`:
   - `"biome"`: Resolves `./biome-manifest.json` for Biome 2.6+ manifest-based resolution.
-- Consumers extend the package using `@area44/biome-config/configs/recommended`. Extending the bare package specifier is rejected by the Biome manifest resolver.
+  - `"."`: Resolves `./configs/recommended.json` as a backward-compatible root entry point for v2 consumers extending the bare package specifier.
+- Consumers should extend the package using `@area44/biome-config/configs/recommended`; the bare specifier `@area44/biome-config` is also supported via the root export alias.
 
 ### Scope Boundaries
 
@@ -88,7 +89,7 @@ biome-config/
 - `biome.json`: Repository configuration extending `./configs/recommended.json` with an explicit `$schema` matching the installed developer Biome version for contributor editor validation.
 - `tests/unit/`: Automated unit tests validating configuration structure, schema keys, and fixture idempotency.
 - `tests/integration/`: Automated integration tests (`vitest run`) validating real packed tarballs (`pnpm pack`) against isolated consumer projects.
-- `package.json`: Package metadata, export condition (`biome`), file packaging list (`biome-manifest.json`, `configs`), peer dependencies, and script definitions.
+- `package.json`: Package metadata, export conditions (`biome` and root `.`), file packaging list (`biome-manifest.json`, `configs`), peer dependencies, and script definitions.
 
 ### Package Scripts
 
@@ -106,7 +107,7 @@ When modifying this repository, follow these core principles:
 - **Follow Conventions**: Adhere to existing style, formatting, and configuration idioms across JSON and YAML files.
 - **Prefer Established Tooling**: Utilize established tools (`pnpm`, `biome`, Vitest, GitHub Actions) rather than introducing unnecessary external packages.
 - **Minimal & Focused Diffs**: Keep changes targeted to the requested task. Do not add speculative features or unnecessary abstractions.
-- **Adhere to Manifest Specifications**: Follow official Biome package conventions. Biome manifests resolve configs via `<package>/configs/<name>`.
+- **Adhere to Manifest Specifications**: Follow official Biome package conventions. Biome manifests resolve configs via `<package>/configs/<name>`; the root export alias is only for backward compatibility with legacy bare specifiers.
 - **Avoid Lockfile Churn**: Do not modify `pnpm-lock.yaml` unless dependencies are deliberately added, updated, or removed.
 - **Validate Truthfully**: Never claim tests or checks passed without executing them in the environment.
 

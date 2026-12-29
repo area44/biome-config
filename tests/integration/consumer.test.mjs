@@ -76,7 +76,7 @@ describe("Biome package integration test suite", () => {
     const res = runSync("tar", ["-tf", tarballPath], {
       timeout: TIMEOUT_LOCAL_OPS_MS,
     });
-    const files = res.stdout.trim().split("\n");
+    const files = res.stdout.trim().split(/\r?\n/);
     expect(files).toContain("package/biome-manifest.json");
     expect(files).toContain("package/configs/recommended.json");
     expect(files).toContain("package/configs/base/files.json");
@@ -126,6 +126,7 @@ describe("Biome package integration test suite", () => {
         )
       );
       expect(installedPkg.exports).toEqual({
+        ".": "./configs/recommended.json",
         biome: "./biome-manifest.json",
       });
 
@@ -353,7 +354,7 @@ describe("Biome package integration test suite", () => {
       expect(formatCheck).not.toMatch(/Formatter would have printed/);
     });
 
-    it("rejects extending bare root path with expected manifest subpath error diagnostic", () => {
+    it("resolves legacy bare root path (@area44/biome-config) with the recommended config", () => {
       fs.writeFileSync(
         path.join(consumerDir, "biome.json"),
         JSON.stringify(
@@ -364,17 +365,18 @@ describe("Biome package integration test suite", () => {
           2
         )
       );
-
-      const res = runSync("node", [biomeBinPath, "ci", "."], {
-        cwd: consumerDir,
-        timeout: TIMEOUT_LOCAL_OPS_MS,
-        check: false,
-      });
-      expect(res.status).not.toBe(0);
-      const combinedOutput = `${res.stdout}\n${res.stderr}`;
-      expect(combinedOutput).toMatch(
-        /Biome manifests must select a named configuration with the .*configs\/.* subpath/
+      fs.writeFileSync(
+        path.join(consumerDir, "legacy-sample.js"),
+        "export const value = 'single quotes';\n"
       );
+
+      runBiome(["format", "--write", "legacy-sample.js"]);
+      expect(
+        fs.readFileSync(path.join(consumerDir, "legacy-sample.js"), "utf8")
+      ).toBe('export const value = "single quotes";\n');
+
+      const output = runBiome(["ci", "legacy-sample.js"]);
+      expect(output).toMatch(/Checked 1 file/);
     });
 
     it("correctly applies recursive glob exclusions to nested minified and map files", () => {
