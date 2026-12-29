@@ -7,15 +7,7 @@ Requires Biome `>=2.6.2 <3`.
 ## Installation
 
 ```sh
-pnpm add -D @area44/biome-config @biomejs/biome
-```
-
-```sh
 npm install --save-dev @area44/biome-config @biomejs/biome
-```
-
-```sh
-bun add -d @area44/biome-config @biomejs/biome
 ```
 
 ## Usage
